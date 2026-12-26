@@ -1,0 +1,260 @@
+:root {
+  --bg: #f3f7f1;
+  --panel: #ffffff;
+  --text: #1c2a1d;
+  --muted: #4f5d4c;
+  --line: #c3cfc0;
+  --line-strong: #2b3b2c;
+  --accent: #2f7d32;
+  --accent-soft: #d5ecd4;
+  --peer: #ebf3e9;
+  --same: #bfe0bd;
+  --user: #1d5fa8;
+  --error: #c62828;
+  --error-bg: #fbdcdc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141a14;
+    --panel: #1d251d;
+    --text: #e4ece2;
+    --muted: #a3b0a0;
+    --line: #36433a;
+    --line-strong: #a9b8a6;
+    --accent: #66bb6a;
+    --accent-soft: #2c4a2e;
+    --peer: #232e24;
+    --same: #36573a;
+    --user: #7fb6f2;
+    --error: #ff8a80;
+    --error-bg: #4a2323;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.4 system-ui, sans-serif;
+}
+
+.app {
+  width: min(94vw, 460px);
+  margin: 0 auto;
+  padding: 12px 0 20px;
+}
+
+.top,
+.stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--accent);
+}
+
+.new {
+  display: flex;
+  gap: 6px;
+}
+
+.stats {
+  margin: 8px 0 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stats b {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+select {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+#new-game {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  aspect-ratio: 1;
+  border: 2px solid var(--line-strong);
+  background: var(--panel);
+  user-select: none;
+}
+
+.cell {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--user);
+  font-size: clamp(16px, 5.4vw, 26px);
+  line-height: 1;
+}
+
+.cell:nth-child(9n) {
+  border-right: 0;
+}
+
+.cell:nth-child(n + 73) {
+  border-bottom: 0;
+}
+
+.cell:nth-child(9n + 3),
+.cell:nth-child(9n + 6) {
+  border-right: 2px solid var(--line-strong);
+}
+
+.cell:nth-child(n + 19):nth-child(-n + 27),
+.cell:nth-child(n + 46):nth-child(-n + 54) {
+  border-bottom: 2px solid var(--line-strong);
+}
+
+.cell.given {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.cell.peer {
+  background: var(--peer);
+}
+
+.cell.same {
+  background: var(--same);
+}
+
+.cell.selected {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.cell.conflict {
+  background: var(--error-bg);
+}
+
+.cell.error {
+  color: var(--error);
+}
+
+.cell:focus-visible {
+  outline: none;
+}
+
+.note-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  height: 100%;
+  padding: 1px;
+  color: var(--muted);
+  font-size: clamp(8px, 2.2vw, 11px);
+  font-weight: 400;
+}
+
+.note-grid span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tools,
+.pad {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tools {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.pad {
+  grid-template-columns: repeat(9, 1fr);
+}
+
+.pad button {
+  padding: 6px 0 4px;
+  font-size: 20px;
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+.pad small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+#notes[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.message {
+  min-height: 20px;
+  margin: 8px 0 0;
+  text-align: center;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.help {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (hover: none) {
+  .help {
+    display: none;
+  }
+}
